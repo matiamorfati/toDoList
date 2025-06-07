@@ -1,0 +1,9 @@
+
+
+    caly localstorage dziala wraz z projectami
+    todo zapisywane sa w projectach i nastepnie project wraz z todo[] jest zapisywany do localstorage
+    po dodaniu/usunieciu/edycji nowego todo, trzeba zreloadwac project w localstorage
+
+    caly modul todomanager operuje poza localstorage, todomenagerlist trzymamy w cache 
+    menulists trzymamy w cache caly czas poza localem, dla wydajnosci
+    wiec po kazdej edycji todo trzeba zaktualizowac te todos w cahce
