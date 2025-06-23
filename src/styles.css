@@ -161,6 +161,11 @@ li {
     grid-template: 1fr 8fr/ 1fr 5fr;
 }
 
+button:hover {
+    box-shadow: 0 0 5px 1px #B8D3D1;
+    transition: all 0.3s;
+}
+
 .upperNavbar {
     background-color: var(--lightWhite);
     grid-area: 1/2/1/3;
@@ -244,6 +249,7 @@ li {
     padding: var(--margin-m);
     display: flex;
     flex-direction: column;
+    min-height: 100vh;
 }
 
 .logoContainer {
@@ -290,23 +296,23 @@ li {
     border-radius: 1rem;
     padding: var(--margin-xxs) var(--margin-s);
     background-color: var(--brownish);
+    min-height: 20%;
 }
 
 .leftNavbarLowerHedaer{
     display: flex;
 }
 
-.leftNavbarAdd {
+.addProjectButton {
     border: none;
     border-radius: 1rem;
     background-color: var(--brownish);
     color: white;
     font-weight: 700;
     cursor: pointer;
-    height: 90%;
-    padding: var(--margin-xxs) var(--margin-s);
+    height: 80%;
+    padding: var(--margin-xxs) var(--margin-xl);
     margin: 0 var(--margin-s) 0 auto;
-    font-size: var(--font-xl);
 }
 
 .projectMenu {
@@ -348,6 +354,7 @@ li {
 
 .projectName {
     font-size: var(--font-3xl);
+    min-width: 20%;
 }
 
 .taskCountContainer {
@@ -368,7 +375,7 @@ li {
 }
 
 .dueDate {
-    margin-top: -1rem;
+    margin-top: -0.5rem;
     color: rgb(59, 59, 59);
 }
 
@@ -392,6 +399,7 @@ li {
     cursor: pointer;
     margin-top: var(--margin-l);
     margin-bottom: var(--margin-xs);
+    min-width: fit-content;
 }
 
 .editProjectButton {
@@ -401,6 +409,7 @@ li {
     color: white;
     font-weight: 700;
     width: 15%;
+    min-width: fit-content;
     padding: var(--margin-xs) var(--margin-m);
     cursor: pointer;
     margin-top: var(--margin-l);
@@ -451,7 +460,7 @@ li {
 
 .taskDueDate {
     color: rgb(59, 59, 59);
-    margin-top: -0.5rem;
+    margin-top: -0.1rem;
     margin-bottom: 0.25rem;
 }
 
@@ -470,6 +479,10 @@ li {
     cursor: pointer;
     margin-top: var(--margin-xxs);
     margin-bottom: var(--margin-xs);
+}
+
+.complete.green {
+    background-color: var(--lightGreen);
 }
 
 .editTodoButton {
@@ -492,4 +505,110 @@ li {
 
 .todoCard:hover {
     box-shadow: 0 0 7px 2px rgba(0, 0, 0, 0.283);
+}
+
+/* FORMS FORMS FORMS FORMS FORMS FORMS FORMS FORMS FORMS FORMS FORMS*/
+
+
+.formWindow {
+    padding: var(--margin-s);
+    border-radius: 1rem;
+    border: 1px solid var(--pinkish) ;
+    background-color: var(--darkWhite);
+    box-shadow: 0 0 8px 1px var(--pinkish);
+    width: 60%;
+}
+
+.formHeader {
+    font-size: var(--font-3xl);
+    justify-self: center;
+}
+
+.formContainer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--margin-xs);
+    padding: 0 var(--margin-xxl);
+    flex-wrap: wrap;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: var(--margin-xs);
+}
+
+label {
+    font-weight: 500;
+    margin-bottom: var(--margin-xxs);
+}
+
+.addTodoButtonForm, .addProjectButtonForm, .editTodoButtonForm, .editProjectButtonForm {
+    align-self: center;
+    width: 25% ;
+    margin-top: var(--margin-xxs);
+    margin-bottom: var(--margin-s);
+    border: none;
+    border-radius: 1rem;
+    background-color: var(--lightGreen);
+    color: white;
+    font-weight: 700;
+    padding: var(--margin-xs) var(--margin-m);
+    cursor: pointer;
+}
+
+.removeTodoButtonForm, .removeProjectButtonForm {
+
+    align-self: center;
+    width: 25% ;
+    margin-top: var(--margin-xxs);
+    margin-bottom: var(--margin-s);
+    border: none;
+    border-radius: 1rem;
+    background-color: var(--pinkish);
+    color: white;
+    font-weight: 700;
+    padding: var(--margin-xs) var(--margin-m);
+    cursor: pointer;
+
+}
+
+input[type="text"],
+input[type="date"],
+textarea {
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+select {
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  background-color: white;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: green;
+    box-shadow: none;
+}
+
+.popupOverlay {
+  position: fixed; 
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5); 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000; 
+}
+
+.hidden {
+    display: none;
 }

@@ -1,10 +1,13 @@
-import {saveToStorage, removeItemFromStorage, loadFromStorage, loadIdFromStorage} from './storage.js';
+
 import { differenceInDays, isPast, isFuture } from 'date-fns';
 
 export const todoManager = ( function(){
 
     let managerTodoList = [];
 
+    function getTodoById(project, todoId){
+        return project.todoList.find(todo => todo.id === todoId || null);
+    }
 
     function addTodo(project, todo) {
         project.todoList.push(todo);
@@ -16,6 +19,10 @@ export const todoManager = ( function(){
 
     function updateTodo(project, updatedTodo) {
         project.todoList = project.todoList.map(todo => todo.id === updatedTodo.id ? updatedTodo : todo);
+    }
+
+    function toggleComplete(todo) {
+        todo.complete = !todo.complete;
     }
 
     function loadAllTodosFromProjects(projects) {
@@ -30,11 +37,7 @@ export const todoManager = ( function(){
 
     }
 
-    function getCompletedTasks() {
-        return managerTodoList.filter(todo=>
-            todo.complete !== false
-        );
-    }
+   
 
     function getHighPriorityTasks() {
         return managerTodoList.filter(todo=>
@@ -49,8 +52,10 @@ export const todoManager = ( function(){
         );
     }
 
-    return { addTodo, removeTodo, updateTodo, loadAllTodosFromProjects, getCompletedTasks, getHighPriorityTasks,
-        getShortNoticeTasks
+
+
+    return { addTodo, removeTodo, updateTodo, loadAllTodosFromProjects, getHighPriorityTasks,
+        getShortNoticeTasks, getTodoById, toggleComplete,
     };
 
 });

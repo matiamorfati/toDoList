@@ -27,18 +27,18 @@
             </div>
             <h2 class="menu">Menu</h2>
             <div class="leftNavbarUpper">
-                <li class="upperItem">Highest priority tasks <div class="count"></div>
+                <li class="upperItem" id="priorityList">Highest priority tasks <div class="count"></div>
                 </li>
-                <li class="upperItem">Taks on short notice <div class="count"></div>
+                <li class="upperItem" id="shortNoticeList">Taks on short notice <div class="count"></div>
                 </li>
-                <li class="upperItem">Completed tasks <div class="count"></div>
+                <li class="upperItem" id="completedList">Completed tasks <div class="count"></div>
                 </li>
             </div>
             <div class="leftNavbarLowerHedaer">
                 <h2 class="projectMenu">Lists</h2>
-                <button class="leftNavbarAdd">+Add</button>
+                <button class="addProjectButton">+Add</button>
             </div>
-            <div class="leftNavbarLower">
+            <div class="leftNavbarLower" id="list-container">
                 <li class="lowerItem">All other stuff</li>
                 <li class="lowerItem">Becoming software dev</li>
                 <li class="lowerItem">Bouldering and gym</li>
@@ -46,9 +46,12 @@
             </div>
         </div>
 
-        <div class="mainContainer">
-            <div class="projectSection">
-                <div class="projectHeader">
+        <div class="mainContainer" >
+
+            <div class="popupOverlay hidden" id="overlay"></div>
+                
+            <div class="" id="project-container">
+               <!--  <div class="projectHeader">
                     <h2 class="projectName"> Becoming software dev</h2>
                     <div class="taskCountContainer">
                         <div class="todoCount">2 tasks remaining</div>
@@ -60,54 +63,10 @@
                 <div class="buttonProjectSection">
                     <button class="editProjectButton">Edit</button>
                     <button class="addTodoButton">+Add Todo</button>
-                </div>
+                </div> -->
             </div>
-            <div class="todoSection">
-                <li class="todoCard">
-                    <div class="todoHeader">
-                        <div class="taskName">Making todo project</div>
-                        <div class="taskPriority">High</div>
-                    </div>
-                    
-                    <div class="taskDueDate">20-05-2025</div>
-                    <div class="taskDescription">Make the todo app project from The Odin Project. Have fun, make it
-                        </div>
-                    <div class="lowerCard">
-                        <button class="complete">Not completed yet</button>
-                        <button class="editTodoButton">Edit</button>
-                    </div> 
-                </li>
-                <li class="todoCard">
-                    <div class="todoHeader">
-                        <div class="taskName">Making todo project</div>
-                        <div class="taskPriority">High</div>
-                    </div>
-                    
-                    <div class="taskDueDate">20-05-2025</div>
-                    <div class="taskDescription">Make the todo app project from The Odin Project. Have fun, make it
-                        like you want it to be. You want it nice</div>
-                    <div class="lowerCard">
-                        <button class="complete">Not completed yet</button>
-                        <button class="editTodoButton">Edit</button>
-                    </div> 
-                </li>
-                <li class="todoCard">
-                    <div class="todoHeader">
-                        <div class="taskName">Making todo project</div>
-                        <div class="taskPriority">High</div>
-                    </div>
-                    
-                    <div class="taskDueDate">20-05-2025</div>
-                    <div class="taskDescription">Make the todo app project from The Odin Project. Have fun, make it
-                        like you want it to be. You want it niceMake the todo app project from The Odin Project. Have fun, make it
-                        like you want it to be. You want it niceMake the todo app project from The Odin Project. Have fun, make it
-                    </div>
-                    <div class="lowerCard">
-                        <button class="complete">Not completed yet</button>
-                        <button class="editTodoButton">Edit</button>
-                    </div> 
-                </li>
-                <li class="todoCard">
+            <div class="" id="todo-section-container">
+                <!-- <li class="todoCard">
                     <div class="todoHeader">
                         <div class="taskName">Making todo project</div>
                         <div class="taskPriority">High</div>
@@ -134,35 +93,7 @@
                         <button class="complete">Not completed yet</button>
                         <button class="editTodoButton">Edit</button>
                     </div> 
-                </li>
-                <li class="todoCard">
-                    <div class="todoHeader">
-                        <div class="taskName">Making todo project</div>
-                        <div class="taskPriority">High</div>
-                    </div>
-                    
-                    <div class="taskDueDate">20-05-2025</div>
-                    <div class="taskDescription">Make the todo app project from The Odin Project. Have fun, make it
-                        like you want it to be. You want it nice</div>
-                    <div class="lowerCard">
-                        <button class="complete">Not completed yet</button>
-                        <button class="editTodoButton">Edit</button>
-                    </div> 
-                </li>
-                <li class="todoCard">
-                    <div class="todoHeader">
-                        <div class="taskName">Making todo project</div>
-                        <div class="taskPriority">High</div>
-                    </div>
-                    
-                    <div class="taskDueDate">20-05-2025</div>
-                    <div class="taskDescription">Make the todo app project from The Odin Project. Have fun, make it
-                        like you want it to be. You want it nice</div>
-                    <div class="lowerCard">
-                        <button class="complete">Not completed yet</button>
-                        <button class="editTodoButton">Edit</button>
-                    </div> 
-                </li>
+                </li> -->
             </div>
         </div>
     </div>

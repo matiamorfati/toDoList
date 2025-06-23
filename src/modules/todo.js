@@ -1,13 +1,13 @@
 import { isFuture, isPast } from 'date-fns';
 
 export class Todo {
-    constructor( name, description = "", dueDate = null, priority ){
+    constructor( name, description = "", dueDate, priority, id = crypto.randomUUID(), complete = false ){
         this.name = name;
         this.description = description;
         this.dueDate = isFuture(new Date(dueDate)) ? new Date(dueDate) : null;
-        this.priority = ["low", "medium", "high"].includes(priority) ? priority : "low";
-        this.complete = false;
-        this.id = crypto.randomUUID();
+        this.priority = priority;
+        this.complete = complete;
+        this.id = id;
     }
 
     get dueDate() {
@@ -20,6 +20,7 @@ export class Todo {
             this._dueDate = new Date(value);
         } else {
             console.error("due date must be a future data");
+            this._dueDate = null;
         }
     }
 
@@ -40,9 +41,7 @@ export class Todo {
     return isPast(this.dueDate);
     }
 
-    toggleComplete() {
-        this.complete = !this.complete;
-    }
+   
 
     updateValues({name, description, dueDate, priority}) {
         if (name !== undefined) this.name = name;
